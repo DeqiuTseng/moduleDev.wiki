@@ -8,7 +8,9 @@ moduleYKCenter = api.require('moduleYKCenter');
 注意：只有在初始化完成之后，App才能完成后续的操作。
 
 ```
-这里输入代码
+moduleYKCenter.ykinit({},function(ret,err){
+        var msg = ret;    
+    });
 ```
 
 # 2. 用户管理
