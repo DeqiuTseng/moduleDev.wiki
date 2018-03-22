@@ -1,8 +1,10 @@
 
 ### 模块加载
 moduleYKCenter = api.require('moduleYKCenter');
+
+JS方法调用一般形式：
 ```objectivec
-moduleYKCenter.reg({参数对象},function(ret,err){
+moduleYKCenter.方法名({参数对象},function(ret,err){
         //返回成功信息，如须要对成功息进行处理**一般**需要判断code==0（code成功标识由YKCenterSDK返回）
         var code = ret.code;
         var message = ret.message;
@@ -119,7 +121,7 @@ password:"密码"
 
 【示例代码】
 ```objectivec
-moduleYKCenter.userLogin({
+moduleYKCenter.resetPassword({
 type:"登录类型",//0手机重置(传userName-手机号,password)  1邮箱重置(传userName-用户名, password)   
 userName:"用户名",
 password:"密码",
@@ -147,18 +149,19 @@ code:"手机验证码或邮箱验证码"
 
 【示例代码】
 
-     DeviceManager.instanceDeviceManager(getApplicationContext()).setGizWifiCallBack(new GizWifiCallBack() {
-            @Override
-            public void didTransAnonymousUser(GizWifiErrorCode result) {
-                super.didTransAnonymousUser(result);
-                if (result == GizWifiErrorCode.GIZ_SDK_SUCCESS) {
-                // 转换成功
-                } else {
-                // 转换失败
-                }
-            }
+    ```objectivec
+moduleYKCenter.transAnonymousUser({
+name:"用户名",
+psw:"密码",
+},function(ret,err){
+        var code = ret.code;
+        var message = ret.message;
+
+        //返回错误信息
+        var errCode = err.code //失败码
+        var errMessage =err.message  //失败消息
     });
-    DeviceManager.instanceDeviceManager(getApplicationContext()).transAnonymousUser(String name, String psw);
+``` 
 
 
 # 3.小苹果管理
@@ -171,39 +174,23 @@ code:"手机验证码或邮箱验证码"
 SDK的设备配置接口如果超时时间还未结束，无法进行下一次配置。此外，因为设备配置成功的广播包只有APP连到同一路由上才能收取，因此这个超时时间应该预留出APP连接路由器的时间。
 
 需要注意的是，如果配置上线的设备不是APP要获取的产品类型，该设备就不会出现在设备列表中。
-
-### 3.1.1 创建DeviceConfig对象
-
-    【示例代码】
-    public DeviceConfig(Context ctx,IDeviceConfigListener iConfig)
-    参数说明
-    ctx：上下文
-    IdeviceConfigListener：配置是否成功回调接口
-    
-### 3.1.2 设置回调函数
-
-    【示例代码】
-    @Override
-	public void didSetDeviceOnboarding(GizWifiErrorCode result, String mac,
-			String did, String productKey) {
-		if (GizWifiErrorCode.GIZ_SDK_DEVICE_CONFIG_IS_RUNNING == result) {
-			return;
-		} 
-		if (result == GizWifiErrorCode.GIZ_SDK_SUCCESS) { 
-		    //入网成功
-		} else { 
-		    //入网失败
-		} 
-	} 
 	
-### 3.1.3 设置密码并开始入网
+### 3.1.1 设置密码并开始入网
 
     【示例代码】
-    deviceConfig.setPwdSSID(String workSSID, String workSSIDPsw);
-	deviceConfig.startAirlink(String workSSID,String  workSSIDPsw);
-	参数说明：
-    workSSID ：wifi 设备的ssid
-    workSSIDPsw ：wifi 密码
+     ```objectivec
+moduleYKCenter.deviceConfig({
+   workSSID:"用户名",
+   workSSIDPsw:"密码",
+},function(ret,err){
+        var code = ret.code;
+        var message = ret.message;
+
+        //返回错误信息
+        var errCode = err.code //失败码
+        var errMessage =err.message  //失败消息
+    });
+``` 
     
 
 ## 3.2设备发现和订阅部分
@@ -215,24 +202,17 @@ APP设置好监听，启动SDK后，就可以收到SDK的设备列表推送。�
 SDK提供设备列表缓存，设备列表中的设备对象在整个APP生命周期中一直有效。缓存的设备列表会与当前最新的已发现设备同步更新。
 
     【示例代码】
-    DeviceManager mDeviceManager = DeviceManager.instanceDeviceManager(getApplicationContext());
-    //设置设备发现的监听
-    mDeviceManager.setGizWifiCallBack(new GizWifiCallBack() {
-        @Override
-        public void discoveredrCb(GizWifiErrorCode result,java.util.List<GizWifiDevice> deviceList) {
-            switch (result) {
-                case GIZ_SDK_SUCCESS:
-                    //实时刷新
-                    update(deviceList);
-                    break;
-                default:
-                    break;
-            }
-        }
+   
+    ```objectivec
+moduleYKCenter.discoveredrCb({},function(ret,err){
+        var code = ret.code;
+        var deviceList = ret.deviceList;
+
+        //返回错误信息
+        var errCode = err.code //失败码
+        var errDeviceList =err.deviceList  //失败消息
     });
-    //获取设备列表
-    mDeviceManager.getCanUseGizWifiDevice()；
-    
+``` 
 ### 3.2.2 设备订阅和绑定
 APP得到设备列表后，给设备设置监听后，可以订阅设备。已订阅的设备将被自动绑定和自动登录，设备登录成功后会主动上报最新状态。
 
@@ -244,27 +224,33 @@ APP得到设备列表后，给设备设置监听后，可以订阅设备。已�
 **所有通过SDK得到的设备，都可以订阅，订阅结果通过回调返回。订阅成功的设备，要在其网络状态变为可控时才能查询状态和下发控制指令。**
 
     【示例代码】
-    // 以设备列表中的第一个设备实例为例，为其设置监听
-    GizWifiDevice mDevice = null;
-    for (int i = 0; i < deviceList.size(); i++) {
-        mDevice = deviceList[0];
-        mDevice.setListener(mListener);
-        mDevice.setSubscribe(true);
-        break;
-    }
+     ```objectivec
+moduleYKCenter.deviceBind({
+   did:"设备id" //是否可以传Json对象？？？ 传设备id需要遍历DiveList数组查找
+},function(ret,err){
+        var code = ret.code;
+        var message = ret.message;
+
+        //返回错误信息
+        var errCode = err.code //失败码
+        var errMessage =err.message  //失败消息
+    });
+``` 
     
 ### 3.2.3 设备解绑
 已绑定的设备可以解绑，解绑需要APP调用接口完成操作，SDK不支持自动解绑。对于已订阅的设备，解绑成功时会被解除订阅，同时断开设备连接，设备状态也不会再主动上报了。设备解绑后，APP刷新绑定设备列表时就得不到该设备了。
+【示例代码】
+moduleYKCenter.deviceUnBind({
+   did:"设备id" //是否可以传Json对象？？？ 传设备id需要遍历DiveList数组查找
+},function(ret,err){
+        var code = ret.code;
+        var message = ret.message;
 
-    【示例代码】
-    GizWifiDevice mGizWifiDevice = wifiDevices.get(position);
-    // 已经绑定的设备才去解绑
-    if (mGizWifiDevice.isBind()) {
-        // 解绑该设备 
-        mDeviceManager.unbindDevice(mGizWifiDevice.etDid()); update(mDeviceManager.getCanUseGizWifiDevice());
-    } else {
-        toast("该设备未绑定");
-    }
+        //返回错误信息
+        var errCode = err.code //失败码
+        var errMessage =err.message  //失败消息
+    });
+``` 
     
 # 4.遥控器管理
 ## 4.1 初始化
