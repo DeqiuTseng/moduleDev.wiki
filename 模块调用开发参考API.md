@@ -238,6 +238,7 @@ moduleYKCenter.deviceBind({
 ### 3.2.3 设备解绑
 已绑定的设备可以解绑，解绑需要APP调用接口完成操作，SDK不支持自动解绑。对于已订阅的设备，解绑成功时会被解除订阅，同时断开设备连接，设备状态也不会再主动上报了。设备解绑后，APP刷新绑定设备列表时就得不到该设备了。
 【示例代码】
+```
 moduleYKCenter.deviceUnBind({
    did:"设备id" //是否可以传Json对象？？？ 传设备id需要遍历DiveList数组查找
 },function(ret,err){
