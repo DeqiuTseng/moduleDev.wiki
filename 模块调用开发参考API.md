@@ -198,9 +198,6 @@ APP设置好监听，启动SDK后，就可以收到SDK的设备列表推送。�
 
 如果APP想要刷新绑定设备列表，可以调用绑定设备列表接口，同时可以指定自己关心的产品类型标识，SDK会把筛选后的设备列表返回给APP。
 SDK提供设备列表缓存，设备列表中的设备对象在整个APP生命周期中一直有效。缓存的设备列表会与当前最新的已发现设备同步更新。
-
-    【示例代码】
-   
     ```objectivec
 moduleYKCenter.discoveredrCb({},function(ret,err){
         var code = ret.code;
@@ -221,7 +218,6 @@ APP得到设备列表后，给设备设置监听后，可以订阅设备。已�
 
 **所有通过SDK得到的设备，都可以订阅，订阅结果通过回调返回。订阅成功的设备，要在其网络状态变为可控时才能查询状态和下发控制指令。**
 
-    【示例代码】
      ```objectivec
 moduleYKCenter.deviceBind({
    did:"设备id" //是否可以传Json对象？？？ 传设备id需要遍历DiveList数组查找
