@@ -1,4 +1,6 @@
 
+### 模块加载
+moduleYKCenter = api.require('moduleYKCenter');
 
 ## 1 初始化SDK
 该方法指定应用的AppID，该方法只需要调用一次。
