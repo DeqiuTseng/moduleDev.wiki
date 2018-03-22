@@ -147,7 +147,7 @@ code:"手机验证码或邮箱验证码"
 
 匿名用户转换，可转换为普通用户。注意，待转换的帐号必须是还未注册过的
 
-`
+```objectivec
 moduleYKCenter.transAnonymousUser({
 name:"用户名",
 psw:"密码",
@@ -159,7 +159,7 @@ psw:"密码",
         var errCode = err.code //失败码
         var errMessage =err.message  //失败消息
     });
-`
+```
 
 
 # 3.小苹果管理
@@ -176,7 +176,7 @@ SDK的设备配置接口如果超时时间还未结束，无法进行下一次�
 ### 3.1.1 设置密码并开始入网
 
     【示例代码】
-     ```objectivec
+```objectivec
 moduleYKCenter.deviceConfig({
    workSSID:"用户名",
    workSSIDPsw:"密码",
