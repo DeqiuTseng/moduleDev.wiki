@@ -48,14 +48,21 @@ code:"手机收到的验证码"
 },function(ret,err){
         var code = ret.code;
         var message = ret.message;
-        var uid = ret. uid;
+        var uid = ret.uid;
         var token = ret. token;
         
         //返回错误信息
-        err.code 失败码
-        err.message 失败消息
+        var errCode = err.code //失败码
+        var errMessage =err.message  //失败消息
     });
 ```
+### 2.1.2 普通注册
+注册普通用户，使用用户名、密码即可创建一个账号。
+
+
+
+### 2.1.3 邮箱注册
+通过有效的电子邮箱地址，注册一个账号。注册成功后，云端会给指定邮箱发送注册成功的邮件。
 
 ## 2.2 用户登录
 SDK 提供三种登录方式：普通用户登录、手机/邮箱（手机邮箱用同一种登录方式）登录、匿名登录。
@@ -65,36 +72,30 @@ SDK 提供三种登录方式：普通用户登录、手机/邮箱（手机邮箱
 
 【示例代码】
 ```objectivec
-[[YKCenterSDK sharedInstance] login:username
-                                   password:password
-                                    handler:^(NSError * _Nonnull result, NSString * _Nonnull uid, NSString * _Nonnull token)
-         {
-    // 结果回调处理
-}
+moduleYKCenter.userLogin({
+type:"登录类型",//0普通用户登录(传userName-用户名, password)  1手机注册(传userName-手机号,password)   2匿名登录(不需要传参)
+userName:"用户名",
+password:"密码"
+},function(ret,err){
+        var code = ret.code;
+        var message = ret.message;
+        var uid = ret.uid;
+        var token = ret.token;
+        
+        //返回错误信息
+        var errCode = err.code //失败码
+        var errMessage =err.message  //失败消息
+    });
 ```
 ### 2.2.2 手机/邮箱登录
 通过手机/邮箱注册成功的用户，可以通过手机/邮箱登录来登录我们SDK。
 
-【示例代码】
-```objectivec
-[[YKCenterSDK sharedInstance] login:username
-                                   password:password
-         accountType:(YKUserAccountTypePhone)
-                                    handler:^(NSError * _Nonnull result, NSString * _Nonnull uid, NSString * _Nonnull token)
-         {
-    // 结果回调处理
-}
-```
+参考2.2.1
 
 ### 2.2.3 匿名登录
 用户每次匿名登录时，获取到的uid是相同的。SDK使用设备UUID生成登录账号。每台设备系统都有一个独立的UUID，系统刷机或重置后将改变。因此匿名登录的用户信息有可能因无法保留而丢失。
 
-【示例代码】
-```objectivec
-[[YKCenterSDK sharedInstance] anonymousLogin:^(NSError * _Nonnull result, NSString * _Nonnull uid, NSString * _Nonnull token) {
-    // 结果回调处理
-}
-```
+参考2.2.1
 
 ## 2.3 重置密码
 如果忘记了用户密码，可以通过手机验证码或邮箱设置新的密码。SDK支持手机号重置密码和邮箱重置密码两种，手机号重置需要接收验证码，邮箱重置需要进⼊邮箱，根据链接提示进行重置。（注意：暂时不支持普通用户重置密码！）
