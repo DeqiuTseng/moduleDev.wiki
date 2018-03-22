@@ -40,32 +40,21 @@ moduleYKCenter.sendPhoneSmsCode({phoneNumber:"手机号码"},function(ret,err){
 第二步：用短信验证码注册时，APP把手机收到的短信验证码传给SDK，填上手机号和密码就可以注册了。
 【示例代码】
 ```objectivec
-- (void)reg:(NSString *)username // 手机号码
-   password:(NSString *)password // 密码
- verifyCode:(NSString *)code     // 第一步获取到的验证码
-accountType:(YKUserAccountType)accountType // 值为 YKUserAccountTypePhone
-    handler:(void (^__nullable)(NSError *result, NSString *uid, NSString *token))completion;
-```
-### 2.1.2 普通注册
-注册普通用户，使用用户名、密码即可创建一个账号。
-
-【示例代码】
-```objectivec
-- (void)reg:(NSString *)username
-   password:(NSString *)password
-    handler:(void (^__nullable)(NSError *result, NSString *uid, NSString *token))completion;
-```
-
-### 2.1.3 邮箱注册
-通过有效的电子邮箱地址，注册一个账号。注册成功后，云端会给指定邮箱发送注册成功的邮件。
-
-【示例代码】
-```objectivec
-- (void)reg:(NSString *)username // 邮箱地址
-   password:(NSString *)password // 密码
- verifyCode:(NSString *)code     // 为空
-accountType:(YKUserAccountType)accountType // 值为 YKUserAccountTypeEmail
-    handler:(void (^__nullable)(NSError *result, NSString *uid, NSString *token))completion;
+moduleYKCenter.reg({
+type:"注册类型",//0普通注册(传userName-用户名, password)  1手机注册(传userName-手机号,password,code)   2邮箱(传userName-邮箱,password)
+userName:"用户名",
+password:"密码"
+code:"手机收到的验证码"
+},function(ret,err){
+        var code = ret.code;
+        var message = ret.message;
+        var uid = ret. uid;
+        var token = ret. token;
+        
+        //返回错误信息
+        err.code 失败码
+        err.message 失败消息
+    });
 ```
 
 ## 2.2 用户登录
