@@ -185,7 +185,10 @@ moduleYKCenter.deviceConfig({
 },function(ret,err){
         var code = ret.code;
         var message = ret.message;
-
+        var did = ret.did;
+        var mac = ret.mac;
+        var productKey = ret.productKey;
+        
         //返回错误信息
         var errCode = err.code //失败码
         var errMessage =err.message  //失败消息
@@ -226,6 +229,7 @@ moduleYKCenter.deviceBind({
 },function(ret,err){
         var code = ret.code;
         var message = ret.message;
+        var deviceList = ret.deviceList;
         //返回错误信息
         var errCode = err.code //失败码
         var errMessage =err.message  //失败消息
@@ -402,7 +406,7 @@ moduleYKCenter.sendNightLight();
 
 ### 数据发送
 
-    发送的数据为Byte数组，且数据长度不能大于844.
+发送的数据为Byte数组，且数据长度不能大于844.
 
 ```objectivec
 moduleYKCenter.sendTrunk({data:""});
@@ -539,11 +543,7 @@ time:"06:30",
 创建好定时任务后，可以通过查询得到已经创建好的所有定时任务列表。得到定时任务列表后，可以对已经创建好的定时任务做修改或删除。
 
 ```objectivec
-moduleYKCenter.schedulerList({
-date:"2017-10-16", 
-time:"06:30","remark", 
-code:""
-},function(ret,err){
+moduleYKCenter.schedulerList({},function(ret,err){
         //返回成功信息
         var code = ret.code;
         var message = ret.message;
@@ -557,7 +557,7 @@ code:""
 注意，一旦定时任务创建好之后，就被分配了一个ID，这个ID是不能被修改的。
 
 ```objectivec
-moduleYKCenter.updateScheduler({},function(ret,err){
+moduleYKCenter.updateScheduler({schedulerID:"任务ID",code:"遥控码"},function(ret,err){
         //返回成功信息
         var code = ret.code;
         var message = ret.message;
@@ -570,7 +570,7 @@ moduleYKCenter.updateScheduler({},function(ret,err){
 
     
 ```objectivec
-moduleYKCenter.deleteScheduler({},function(ret,err){
+moduleYKCenter.deleteScheduler({schedulerID:"任务ID"},function(ret,err){
         //返回成功信息
         var code = ret.code;
         var message = ret.message;
