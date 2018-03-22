@@ -147,8 +147,8 @@ code:"手机验证码或邮箱验证码"
 
 匿名用户转换，可转换为普通用户。注意，待转换的帐号必须是还未注册过的
 
-【示例代码】
-`moduleYKCenter.transAnonymousUser({
+`
+moduleYKCenter.transAnonymousUser({
 name:"用户名",
 psw:"密码",
 },function(ret,err){
@@ -158,7 +158,8 @@ psw:"密码",
         //返回错误信息
         var errCode = err.code //失败码
         var errMessage =err.message  //失败消息
-    });`
+    });
+`
 
 
 # 3.小苹果管理
