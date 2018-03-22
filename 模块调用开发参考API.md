@@ -9,7 +9,8 @@ moduleYKCenter = api.require('moduleYKCenter');
 
 ```
 moduleYKCenter.ykinit({},function(ret,err){
-        var msg = ret;    
+        var initStatus = ret.initStatus;
+        var message = ret.message;
     });
 ```
 
@@ -31,10 +32,10 @@ SDK提供三种用户注册方式：手机注册、普通用户注册、邮箱�
 /**
  发送手机验证码
  */
-[YKCenterSDK sendPhoneSMSCode:self.textCell.textInput.text
-                           completion:^(NSError * _Nonnull result, NSString * _Nonnull token) {
-    // 结果回调处理
-}];
+moduleYKCenter.sendPhoneSmsCode({phoneNumber:"手机号码"},function(ret,err){
+        var code = ret.code;
+        var message = ret.message;
+    });
 ```
 第二步：用短信验证码注册时，APP把手机收到的短信验证码传给SDK，填上手机号和密码就可以注册了。
 【示例代码】
