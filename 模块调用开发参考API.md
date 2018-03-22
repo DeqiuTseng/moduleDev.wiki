@@ -58,11 +58,11 @@ code:"手机收到的验证码"
 ```
 ### 2.1.2 普通注册
 注册普通用户，使用用户名、密码即可创建一个账号。
-
-
+参考2.1.1
 
 ### 2.1.3 邮箱注册
 通过有效的电子邮箱地址，注册一个账号。注册成功后，云端会给指定邮箱发送注册成功的邮件。
+参考2.1.1
 
 ## 2.2 用户登录
 SDK 提供三种登录方式：普通用户登录、手机/邮箱（手机邮箱用同一种登录方式）登录、匿名登录。
@@ -108,14 +108,20 @@ password:"密码"
 
 【示例代码】
 ```objectivec
-[YKCenterSDK resetPassword:self.phoneCell.textInput.text
-                    verifyCode:self.verfiyCell.textInput.text
-                   newPassword:self.passwordCell.textPassword.text
-                   accountType:YKUserAccountTypePhone
-                    completion:^(NSError * _Nullable result)
-     {
-    // 结果回调处理
-}
+moduleYKCenter.userLogin({
+type:"登录类型",//0手机重置(传userName-手机号,password)  1邮箱重置(传userName-用户名, password)   
+userName:"用户名",
+password:"密码"
+},function(ret,err){
+        var code = ret.code;
+        var message = ret.message;
+        var uid = ret.uid;
+        var token = ret.token;
+        
+        //返回错误信息
+        var errCode = err.code //失败码
+        var errMessage =err.message  //失败消息
+    });
 ```
 ### 2.3.2 邮箱重置密码
 邮箱重置密码时，云端会给指定邮箱发送安全链接。用户需要到邮箱中查收邮件，并按邮件指示执行重置操作。重置密码邮件有可能进入用户的邮箱的垃圾箱中，需提醒用户。
