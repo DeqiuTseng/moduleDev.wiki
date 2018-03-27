@@ -25,6 +25,7 @@ moduleYKCenter.方法名({参数对象},function(ret,err){
 moduleYKCenter.ykinit({},function(ret,err){
         var initStatus = ret.initStatus;
         var message = ret.message;
+        //注意！！！回调会调用二次，第一次ret.initStatus = 200(初始化开始)  第二次ret.initStatus = 1(初始化成功)
     });
 ```
 
