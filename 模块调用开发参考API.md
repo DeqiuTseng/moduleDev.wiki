@@ -57,7 +57,7 @@ moduleYKCenter.sendPhoneSmsCode({phoneNumber:"手机号码"},function(ret,err){
 
 ```objectivec
 moduleYKCenter.reg({
-type:"注册类型",//0普通注册(传userName-用户名, password)  1手机注册(传userName-手机号,password,code)   2邮箱(传userName-邮箱,password)
+type:"注册类型",//0普通注册(传userName-用户名, password-密码至少是12位数字+字母大小写)  1手机注册(传userName-手机号,password,code)   2邮箱(传userName-邮箱,password)
 userName:"用户名",
 password:"密码"
 code:"手机收到的验证码"
