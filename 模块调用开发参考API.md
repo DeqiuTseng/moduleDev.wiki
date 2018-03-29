@@ -230,7 +230,8 @@ moduleYKCenter.deviceBind({
 },function(ret,err){
         var code = ret.code;
         var message = ret.message;
-        var deviceList = ret.deviceList;
+        var deviceList = ret.deviceList;//绑定成功后会返回一个新的设备列表，isBind=true说明此设备被绑定，说明此台备绑定成功
+
         //返回错误信息
         var errCode = err.code //失败码
         var errMessage =err.message  //失败消息
