@@ -246,11 +246,11 @@ moduleYKCenter.deviceBind({
 moduleYKCenter.deviceUnBind({
    did:"设备id" //是否可以传Json对象？？？ 传设备id需要遍历DiveList数组查找
 },function(ret,err){
-        var code = ret.code;
+        var code = ret.code;//code = 0 解绑成功
         var message = ret.message;
 
         //返回错误信息
-        var errCode = err.code //失败码
+        var errCode = err.code //失败码code = -1 该设备未绑定状态，无需解绑
         var errMessage =err.message  //失败消息
     });
 ``` 
