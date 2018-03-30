@@ -318,7 +318,7 @@ moduleYKCenter.remoteMatchedByDeviceTypeAndBid({"tid":"设备类型id","bid":"�
       
 
 ```objectivec
-moduleYKCenter.remoteDetailsByControlID({},function(ret,err){
+moduleYKCenter.remoteDetailsByControlID({"rid":"遥控器id"},function(ret,err){
         //返回成功信息
         var code = ret.code;
         var message = ret.message;
