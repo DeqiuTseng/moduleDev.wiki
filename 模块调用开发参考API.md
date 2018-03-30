@@ -302,7 +302,7 @@ moduleYKCenter.brandsByType({"tid":"设备类型id"},function(ret,err){
        
 
 ```objectivec
-moduleYKCenter.remoteMatchedByDeviceTypeAndBid({},function(ret,err){
+moduleYKCenter.remoteMatchedByDeviceTypeAndBid({"tid":"设备类型id","bid":"品牌id"},function(ret,err){
         //返回成功信息
         var code = ret.code;
         var message = ret.message;
