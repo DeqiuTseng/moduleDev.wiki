@@ -265,7 +265,7 @@ moduleYKCenter.initYK();
 ```
     
 ## 4.2 获取遥控云所有的设备类型   
-
+注意！！！ 必须要先绑定小苹果 才可以获取到设备类型
 
 ```objectivec
 moduleYKCenter.devicesType({},function(ret,err){
@@ -282,11 +282,11 @@ moduleYKCenter.devicesType({},function(ret,err){
     
     
 ## 4.3 获取设备类型下面的所有品牌   
-
+注意！！！ 必须要先绑定小苹果和遥控设备类型(比如电视，台灯)才能获取 到设备类型下面的品牌
     
 
 ```objectivec
-moduleYKCenter.brandsByType({},function(ret,err){
+moduleYKCenter.brandsByType({"tid":"设备类型id"},function(ret,err){
         //返回成功信息
         var code = ret.code;
         var message = ret.message;
