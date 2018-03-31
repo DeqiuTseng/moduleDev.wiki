@@ -368,7 +368,7 @@ moduleYKCenter.oneKeyMatch({"tid":"设备类型id","bid":"设备品牌id"},funct
     });
 ```
 
-## 4.5 测试匹配
+## 4.6 测试匹配
 先调用testMatch获取匹配码，然后再调用sendCMD 发送测试码。
  
 ```objectivec
