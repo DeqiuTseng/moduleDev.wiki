@@ -367,6 +367,18 @@ moduleYKCenter.oneKeyMatch({"tid":"设备类型id","bid":"设备品牌id"},funct
         var errMessage =err.message  //失败消息
     });
 ```
+
+## 4.5 测试匹配
+先调用testMatch获取匹配码，然后再调用sendCMD 发送测试码。
+ 
+```objectivec
+moduleYKCenter.testMatch({"rid":"遥控器id"},function(ret,err){
+        var RcCommand = ret.RcCommand;//反回测试匹配码
+        var message = ret.message;
+        var code = ret.code;//code = 0 时表示成功，code = -1时表示当前遥控器没有测试匹配码
+    });
+```
+
     
 # 5.遥控码库管理
 
