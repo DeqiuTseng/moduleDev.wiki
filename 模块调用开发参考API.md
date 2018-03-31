@@ -350,12 +350,19 @@ step4:解析回调
 
  
 ```objectivec
-moduleYKCenter.startLearn({},function(ret,err){
-        //返回成功信息
+moduleYKCenter.oneKeyMatch({"tid":"设备类型id","bid":"设备品牌id"},function(ret,err){
+        //对应第一种情况，会弹出"请对准小苹果按power键"
+
+        //对应第二种情况返回成功信息
         var code = ret.code;//成功码, code  = 0
         var message = ret.message;
         
-        //返回错误信息
+        //对应第三种情况，返回遥控器列表
+        var code = ret.code;//成功码, code  = 200
+        var message = ret.message;
+        var remoteControls = ret.remoteControls
+
+        //对应第4种情况返回错误信息
         var errCode = err.code //失败码，code = -1
         var errMessage =err.message  //失败消息
     });
