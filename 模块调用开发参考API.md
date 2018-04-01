@@ -405,7 +405,7 @@ moduleYKCenter.sendCMD({code:"红外码"});
 ```
     
 ## 5.2 红外码学习
-
+先要调用 5.1.1 创建设备的控制器进行控制器的初始化
 ```objectivec
 moduleYKCenter.redCodeLearn({},function(ret,err){
         //返回成功信息
