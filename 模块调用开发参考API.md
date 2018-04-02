@@ -22,7 +22,7 @@ moduleYKCenter.方法名({参数对象},function(ret,err){
 注意：只有在初始化完成之后，App才能完成后续的操作。
 
 ```
-moduleYKCenter.ykinit({},function(ret,err){
+moduleYKCenter.ykinit({"YK_APP_ID":"iOS需要提供APP_Key"},function(ret,err){
         var initStatus = ret.initStatus;
         var message = ret.message;
         //注意！！！回调会调用二次，第一次ret.initStatus = 200(初始化开始)  第二次ret.initStatus = 1(初始化成功)
