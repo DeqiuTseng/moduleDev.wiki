@@ -125,7 +125,7 @@ password:"密码"
 
 ```objectivec
 moduleYKCenter.resetPassword({
-type:"登录类型",//0手机重置(传userName-手机号,password)  1邮箱重置(传userName-用户名, password)   
+type:"重置类型",//0手机重置(传userName-手机号,password)  1邮箱重置(传userName-用户名, password)   
 userName:"用户名",
 password:"密码",
 code:"手机验证码或邮箱验证码"
