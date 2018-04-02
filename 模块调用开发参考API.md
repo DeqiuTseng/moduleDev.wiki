@@ -89,7 +89,7 @@ SDK 提供三种登录方式：普通用户登录、手机/邮箱（手机邮箱
 
 ```objectivec
 moduleYKCenter.userLogin({
-type:"登录类型",//0普通用户登录(传userName-用户名, password)  1手机注册(传userName-手机号,password)   2匿名登录(不需要传参)
+type:"登录类型",//0普通用户登录(传userName-用户名, password)  1手机登录(传userName-手机号,password)   2匿名登录(不需要传参)
 userName:"用户名",
 password:"密码"
 },function(ret,err){
