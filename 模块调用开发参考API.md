@@ -222,13 +222,13 @@ APP得到设备列表后，给设备设置监听后，可以订阅设备。已�
 解除订阅的设备，连接会被断开，不能再继续下发控制指令了。
 
 **所有通过SDK得到的设备，都可以订阅，订阅结果通过回调返回。订阅成功的设备，要在其网络状态变为可控时才能查询状态和下发控制指令。**
-
+注意！！！每次选中小苹果列表当中的一个时都要进行调用。
 
 ```objectivec
 moduleYKCenter.deviceBind({
    did:"设备id" //是否可以传Json对象？？？ 传设备id需要遍历DiveList数组查找
 },function(ret,err){
-        var code = ret.code;
+        var code = ret.code;//code=0绑定设备成功，code=-1设备已绑定，code=-2设备不存在
         var message = ret.message;
         var deviceList = ret.deviceList;//绑定成功后会返回一个新的设备列表，isBind=true说明此设备被绑定，说明此台备绑定成功
 
