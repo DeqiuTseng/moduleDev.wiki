@@ -261,7 +261,7 @@ moduleYKCenter.deviceUnBind({
 
 
 ```objectivec
-moduleYKCenter.initYK();
+moduleYKCenter.initControler();
 ```
     
 ## 4.2 获取遥控云所有的设备类型   
