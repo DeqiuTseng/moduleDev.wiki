@@ -226,7 +226,8 @@ APP得到设备列表后，给设备设置监听后，可以订阅设备。已�
 
 ```objectivec
 moduleYKCenter.deviceBind({
-   did:"设备id" //是否可以传Json对象？？？ 传设备id需要遍历DiveList数组查找
+   did:"设备id" //如果网络状态不好discoveredrCb接口获取的设备列表did有可能为"" 所以增加一个mac
+   mac:"设备mac地址"
 },function(ret,err){
         var code = ret.code;//code=0绑定设备成功，code=-1设备已绑定，code=-2设备不存在
         var message = ret.message;
@@ -244,7 +245,8 @@ moduleYKCenter.deviceBind({
 
 ```objectivec
 moduleYKCenter.deviceUnBind({
-   did:"设备id" //是否可以传Json对象？？？ 传设备id需要遍历DiveList数组查找
+   did:"设备id" //如果网络状态不好discoveredrCb接口获取的设备列表did有可能为"" 所以增加一个mac
+   mac:"设备mac地址"
 },function(ret,err){
         var code = ret.code;//code = 0 解绑成功
         var message = ret.message;
