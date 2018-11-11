@@ -1,5 +1,8 @@
 ### 模块
 
+## 模块加载及初始化
+
+模块初始化方法会自动连接当前局域网online在线设备
 ```
 apiready = function(){
 moduleJdPlay = api.require('moduleJdPlay');
