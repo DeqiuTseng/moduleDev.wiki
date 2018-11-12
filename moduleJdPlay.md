@@ -23,7 +23,7 @@ moduleJdPlay.deviceInfoList({
      ret.deviceInfoList //设备列表数据
   }
 });
-
+```
 
 ## 设置当前设备
 ```
