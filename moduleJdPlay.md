@@ -2,7 +2,7 @@
 
 ## 模块加载及初始化
 
-模块初始化方法会自动连接当前局域网online在线设备
+模块初始化方法会自动连接当前局域网online在线设备，注意一定要判断code = true,否则其它接口调用不成功
 ```
 apiready = function(){
 moduleJdPlay = api.require('moduleJdPlay');
@@ -12,6 +12,36 @@ moduleJdPlay.init(function(ret) {
    }});
 ```
 
+## 获取设备列表
+```
+moduleJdPlay.deviceInfoList({
+}, function(ret) {
+  if (ret) {
+     ret.code //true成功,false失败
+     ret.deviceInfoList //设备列表数据
+  }
+});
+
+## 设置当前设备
+```
+moduleJdPlay.setCurrentDevice({
+ uuid:"设备uuid" //设备uuid 是通过deviceInfoList获取到的
+}, function(ret) {
+  if (ret) {
+     ret.code //true成功,false失败
+  }
+});
+
+## 获取当前设备联接信息
+```
+moduleJdPlay.currentDeviceInfo({
+ uuid:"设备uuid" //设备uuid 是通过deviceInfoList获取到的
+}, function(ret) {
+  if (ret) {
+     ret.code //true成功,false失败
+     ret.currentDeviceInfo //设备信息
+  }
+});
 
 ## 获取类别
 
