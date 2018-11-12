@@ -36,10 +36,9 @@ moduleJdPlay.setCurrentDevice({
 });
 ```
 
-## 获取当前设备联接信息
+## 获取当前连接的设备信息
 ```
 moduleJdPlay.currentDeviceInfo({
- uuid:"设备uuid" //设备uuid 是通过deviceInfoList获取到的
 }, function(ret) {
   if (ret) {
      ret.code //true成功,false失败
