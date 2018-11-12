@@ -4,6 +4,8 @@
 
 模块初始化方法会自动连接当前局域网online在线设备，注意一定要判断code = true,否则其它接口调用不成功
 ```
+
+
 apiready = function(){
 moduleJdPlay = api.require('moduleJdPlay');
 moduleJdPlay.init(function(ret) {
@@ -13,6 +15,7 @@ moduleJdPlay.init(function(ret) {
 ```
 
 ## 获取设备列表
+
 ```
 moduleJdPlay.deviceInfoList({
 }, function(ret) {
