@@ -34,6 +34,7 @@ moduleJdPlay.setCurrentDevice({
      ret.code //true成功,false失败
   }
 });
+```
 
 ## 获取当前设备联接信息
 ```
@@ -45,6 +46,7 @@ moduleJdPlay.currentDeviceInfo({
      ret.currentDeviceInfo //设备信息
   }
 });
+```
 
 ## 获取类别
 
