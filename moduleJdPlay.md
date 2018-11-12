@@ -26,6 +26,8 @@ moduleJdPlay.deviceInfoList({
 ```
 
 ## 设置当前设备
+如果deviceInfoList返回的设备只有一台会自动连接，无需调用此接口，如果deviceInfoList查询到的设备多台可以设备选中的设备
+
 ```
 moduleJdPlay.setCurrentDevice({
  uuid:"设备uuid" //设备uuid 是通过deviceInfoList获取到的
