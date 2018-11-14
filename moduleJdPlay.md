@@ -1,5 +1,7 @@
 ### 模块
 
+**注意：**在测试设备前请检查设备是处于开启并连接局域网状态，确保手机端和设备端处于同一个局域网内。
+
 ## 模块加载及初始化
 
 模块初始化方法会自动连接当前局域网online在线设备，注意一定要判断code = true,否则其它接口调用不成功
@@ -91,6 +93,30 @@ moduleJdPlay.togglePlay({}, function(ret) {
   }
 });
 ```
+## 获取音量
+在初始化成功时进行注册音量获取，获取到实始值会进行回调。
+```
+moduleJdPlay.init(function(ret) {
+    	if (ret.code == true) {
+               moduleJdPlay.registerVolumeObserver({}, function(ret) {
+    			if (ret) {
+        		        alert('获取音量' + JSON.stringify(ret));
+    				}
+			});
+    		}
+	});
+}
+```
+
+## 设置音量
+```
+function setVolume(){
+	moduleJdPlay.setVolume({
+                   volume:4 //音量值
+	});
+}
+```
+
 
 
 
