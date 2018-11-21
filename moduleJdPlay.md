@@ -110,8 +110,8 @@ moduleJdPlay.init(function(ret) {
 
 ## 设置音量
 ```
-function setVolume(){
-	moduleJdPlay.setVolume({
+function changeVolume(){
+	moduleJdPlay.changeVolume({
                    volume:4 //音量值
 	});
 }
